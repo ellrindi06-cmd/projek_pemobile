@@ -36,7 +36,9 @@ class AccountState extends ChangeNotifier {
 
   Future<User> _loadProfile(AuthUser authUser) async {
     try {
-      final profile = await _profiles.get(authUser.uid);
+      final profile = await _profiles
+          .get(authUser.uid)
+          .timeout(const Duration(seconds: 5));
       if (profile != null) return profile;
     } catch (_) {}
     final email = authUser.email ?? '-';

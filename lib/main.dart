@@ -11,8 +11,6 @@ import 'utils/app_colors.dart';
 import 'state/account_state.dart';
 import 'state/theme_state.dart';
 import 'storage/settings_storage.dart';
-//ini ku tambah 1
-import 'package:firebase_messaging/firebase_messaging.dart';
 
 final GlobalKey<ScaffoldMessengerState> messengerKey =
     GlobalKey<ScaffoldMessengerState>();
@@ -107,22 +105,6 @@ Future<void> main() async {
   final theme = ThemeState(SettingsStorage());
   await Future.wait([account.restoreSession(), theme.load()]);
 
-//ini jgaa 
-await FirebaseMessaging.instance.requestPermission();
-
-// ignore: deprecated_member_use
-final fcmToken = await FirebaseMessaging.instance.getToken();
-debugPrint('FCM TOKEN: $fcmToken');
-
-  setupMessaging(
-    onForegroundMessage: (message) {
-      final title = message.notification?.title ?? 'Pesan baru';
-      messengerKey.currentState?.showSnackBar(
-        SnackBar(content: Text(title)),
-      );
-    },
-  );
-
   runApp(
     MultiProvider(
       providers: [
@@ -131,5 +113,14 @@ debugPrint('FCM TOKEN: $fcmToken');
       ],
       child: const MyApp(),
     ),
+  );
+
+  setupMessaging(
+    onForegroundMessage: (message) {
+      final title = message.notification?.title ?? 'Pesan baru';
+      messengerKey.currentState?.showSnackBar(
+        SnackBar(content: Text(title)),
+      );
+    },
   );
 }

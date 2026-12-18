@@ -33,6 +33,7 @@ void main() {
         ),
       ),
     );
+    await tester.pumpAndSettle();
 
     // 1. Welcome -> Register
     await tester.tap(find.byKey(const Key('welcome_register')));
@@ -43,13 +44,17 @@ void main() {
       find.byKey(const Key('register_name')),
       'Budi Santoso',
     );
-    await tester.enterText(find.byKey(const Key('register_nim')), '22A0000001');
+    await tester.enterText(find.byKey(const Key('register_nim')), '2200000001');
     await tester.enterText(
       find.byKey(const Key('register_email')),
       'budi@mail.com',
     );
     await tester.enterText(
       find.byKey(const Key('register_password')),
+      'Rahasia123',
+    );
+    await tester.enterText(
+      find.byKey(const Key('register_confirm_password')),
       'Rahasia123',
     );
     await tester.tap(find.byKey(const Key('register_submit')));
